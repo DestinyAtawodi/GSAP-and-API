@@ -1,21 +1,19 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
- 
+
 html {
   scroll-behavior: smooth;
 }
- 
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
   color: #1d1d1f;
-  /* Mostly white now, with only a faint warm tint at the bottom */
   background: linear-gradient(180deg, #ffffff 0%, #fbfaf6 100%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
- 
-/* The glassmorphism look: translucent white + blur + thin light border */
+
+/* Glassmorphism: translucent white + blur + thin light border */
 .glass {
   background: rgba(255, 255, 255, 0.62);
   backdrop-filter: blur(20px) saturate(160%);
@@ -23,7 +21,46 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
 }
- 
+
+/* A more opaque glass for pop-ups so text stays easy to read */
+.glass-strong {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.15);
+}
+
+/* Hover: card lifts and a light streak sweeps across it */
+.glass-hover {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+.glass-hover:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+}
+.glass-hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+.glass-hover:hover::after {
+  transform: translateX(120%);
+}
+
+/* Ticker fades out at both edges */
+.ticker {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
 /* Keyboard focus stays visible */
 input:focus-visible,
 select:focus-visible,
@@ -32,4 +69,3 @@ a:focus-visible {
   outline: 2px solid #1d1d1f;
   outline-offset: 2px;
 }
- 
