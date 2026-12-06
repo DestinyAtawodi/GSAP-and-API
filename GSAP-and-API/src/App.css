@@ -8,14 +8,11 @@ html {
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
   color: #1d1d1f;
-  /* Silver base; the black-to-white blobs in App.jsx sit on top of it */
   background: linear-gradient(160deg, #f7f7f9 0%, #e3e3e8 55%, #d2d2d8 100%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Apple-style glass: see-through, strongly blurred, colours pushed up,
-   and bright inner edges like light catching a glass pane */
 .glass {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.32));
   backdrop-filter: blur(28px) saturate(190%);
@@ -28,7 +25,6 @@ body {
     0 10px 40px rgba(0, 0, 0, 0.14);
 }
 
-/* More opaque glass for pop-ups so text stays easy to read */
 .glass-strong {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.6));
   backdrop-filter: blur(40px) saturate(200%);
@@ -40,7 +36,6 @@ body {
     0 30px 90px rgba(0, 0, 0, 0.25);
 }
 
-/* Hover: card lifts and a light streak sweeps across it */
 .glass-hover {
   position: relative;
   overflow: hidden;
@@ -67,13 +62,11 @@ body {
   transform: translateX(120%);
 }
 
-/* Ticker fades out at both edges */
 .ticker {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-/* Keyboard focus stays visible */
 input:focus-visible,
 select:focus-visible,
 button:focus-visible,
